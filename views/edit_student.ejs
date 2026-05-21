@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Student - Sxplorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Caveat+Brush&family=Gugi&family=Grandstander&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #1e272e;
+      --primary: #00b894;
+      --text: #ecf0f1;
+      --red: #e74c3c;
+      --green: #2ecc71;
+      --text-dark: #34495e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url('/front 2.jpg');
+      display: flex;
+      font-family: "Braah One", sans-serif;
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      margin: 0;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1ed497;
+      height: 100vh;
+      position: fixed;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      font-family: "Bagel Fat One", cursive;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .sidebar a {
+      color: var(--text);
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-family: "Gugi", sans-serif;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar a i {
+      margin-right: 12px;
+      font-size: 18px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #34495e;
+      border-left: 4px solid var(--bg-dark);
+    }
+
+    .main-content {
+      margin: 20px 20px 20px 270px;
+      padding: 40px;
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      overflow-y: auto;
+      height: calc(100vh - 40px);
+    }
+
+    .main-content h1 {
+      font-family: "Allerta Stencil", sans-serif;
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: "Gugi", sans-serif;
+      margin-bottom: 8px;
+      color: #34495e;
+      font-size: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: sans-serif;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:disabled {
+      background-color: #f5f5f5;
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 15px;
+    }
+
+    .form-btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-family: "Braah One", sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    .submit-btn {
+      background-color: var(--green);
+    }
+
+    .cancel-btn {
+      background-color: var(--red);
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    legend {
+      font-family: "Allerta Stencil", sans-serif;
+      font-size: 20px;
+      color: #2c3e50;
+      padding: 0 10px;
+      font-weight: bold;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .remarks-group {
+      grid-column: 1 / -1;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .modal-icon.success {
+      color: var(--green);
+    }
+
+    .modal-icon.error {
+      color: var(--red);
+    }
+
+    .modal-title {
+      font-family: 'Gugi', sans-serif;
+      font-size: 22px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-message {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .modal-button {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 6px;
+      border: none;
+      font-family: 'Gugi', sans-serif;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .modal-button:hover {
+      opacity: 0.9;
+    }
+
+    .modal-button.success {
+      background-color: var(--green);
+    }
+
+    .modal-button.error {
+      background-color: var(--red);
+    }
+  </style>
+
+  <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2 style="text-align: center;">
+      <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+    </h2>
+    <a href="/teacher_dashboard"><i class="fas fa-home"></i>Home</a>
+    <a href="/student_management" class="active"><i class="fas fa-user-graduate"></i>Student Management</a>
+    <a href="/attendance_management"><i class="fas fa-user-check"></i>Attendance</a>
+    <a href="/review_achievements"><i class="fas fa-check-double"></i>Review Achievements</a>
+    <a href="/leave_management"><i class="fas fa-calendar-alt"></i>Leave Management</a>
+    <a href="/settings"><i class="fas fa-cog"></i>Settings</a>
+    <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+  
+  <div class="main-content">
+    <h1>Edit Student Details</h1>
+    <div class="form-container">
+      <form action="/edit_student" method="POST">
+        <input type="hidden" name="StudentID" value="<%= student.StudentID %>">
+        <fieldset>
+          <legend>Basic Information</legend>
+          <div class="form-grid">
+            <div class="form-group"><label>Student ID (Cannot be changed)</label><input type="text" value="<%= student.StudentID %>" disabled></div>
+            <div class="form-group"><label for="name">Student Name</label><input type="text" id="name" name="name" value="<%= student.name %>" required></div>
+            <div class="form-group"><label for="ParentID">Parent ID</label><input type="text" id="ParentID" name="ParentID" value="<%= student.ParentID %>"></div>
+            <div class="form-group"><label for="StudentPhno">Student Phone Number</label><input type="tel" id="StudentPhno" name="StudentPhno" value="<%= student.StudentPhno %>"></div>
+            <div class="form-group"><label for="ParentPhno">Parent Phone Number</label><input type="tel" id="ParentPhno" name="ParentPhno" value="<%= student.ParentPhno %>" required></div>
+            <div class="form-group"><label for="Password">New Password</label><input type="password" id="Password" name="Password" placeholder="Leave blank to keep current password"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Academic Records</legend>
+          <div class="form-grid">
+            <div class="form-group"><label for="eecMarks">EEC Marks</label><input type="text" id="eecMarks" name="eecMarks" value="<%= student.eecMarks %>"></div>
+            <div class="form-group remarks-group"><label for="eecRemarks">EEC Remarks</label><textarea id="eecRemarks" name="eecRemarks"><%= student.eecRemarks %></textarea></div>
+            <div class="form-group"><label for="PTISMarks">PTIS Marks</label><input type="text" id="PTISMarks" name="PTISMarks" value="<%= student.PTISMarks %>"></div>
+            <div class="form-group remarks-group"><label for="PTISRemarks">PTIS Remarks</label><textarea id="PTISRemarks" name="PTISRemarks"><%= student.PTISRemarks %></textarea></div>
+            <div class="form-group"><label for="CHEMMarks">CHEM Marks</label><input type="text" id="CHEMMarks" name="CHEMMarks" value="<%= student.CHEMMarks %>"></div>
+            <div class="form-group remarks-group"><label for="CHEMRemarks">CHEM Remarks</label><textarea id="CHEMRemarks" name="CHEMRemarks"><%= student.CHEMRemarks %></textarea></div>
+            <div class="form-group"><label for="PPMarks">PP Marks</label><input type="text" id="PPMarks" name="PPMarks" value="<%= student.PPMarks %>"></div>
+            <div class="form-group remarks-group"><label for="PPRemarks">PP Remarks</label><textarea id="PPRemarks" name="PPRemarks"><%= student.PPRemarks %></textarea></div>
+          </div>
+        </fieldset>
+        <div class="form-actions">
+          <button type="submit" class="form-btn submit-btn"><i class="fas fa-save"></i> Update Student</button>
+          <a href="/student_management" class="form-btn cancel-btn"><i class="fas fa-times"></i> Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="alertModal" class="modal-overlay">
+    <div class="modal-box">
+      <div id="modalIcon" class="modal-icon"></div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalMessage" class="modal-message"></p>
+      <button id="modalButton" class="modal-button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modalOverlay = document.getElementById('alertModal');
+      const modalButton = document.getElementById('modalButton');
+
+      function showAlert(type, title, message) {
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+
+        modalIcon.className = 'modal-icon';
+        modalButton.className = 'modal-button';
+
+        if (type === 'success') {
+          modalIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+          modalIcon.classList.add('success');
+          modalButton.classList.add('success');
+        } else {
+          modalIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+          modalIcon.classList.add('error');
+          modalButton.classList.add('error');
+        }
+
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+
+        modalOverlay.classList.add('show');
+      }
+
+      if (modalButton) {
+        modalButton.addEventListener('click', () => {
+          modalOverlay.classList.remove('show');
+        });
+      }
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', (event) => {
+          if (event.target === modalOverlay) {
+            modalOverlay.classList.remove('show');
+          }
+        });
+      }
+
+      <% if (locals.js_trigger_modal && js_trigger_modal) { %>
+        const modalTitle = '<%= message_type === "success" ? "Success!" : "Update Failed" %>';
+        showAlert('<%= message_type %>', modalTitle, '<%= message %>');
+      <% } %>
+    });
+  </script>
+</body>
+
+</html>

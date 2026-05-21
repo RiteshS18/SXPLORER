@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Child's Performance - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gugi&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --text-dark: #34495e;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --green: #2ecc71;
+            --blue: #3498db;
+            --bg-dark: #1e272e;
+            --text: #ecf0f1;
+            --orange: #f39c12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            background-image: url('/front 2.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding-top: 30px;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .content-area {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .content-wrapper h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        /* ACADEMICS */
+        .subject-item {
+            display: grid;
+            grid-template-columns: 100px 80px 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .subject-item:last-child {
+            border-bottom: none;
+        }
+
+        .subject-item .name {
+            font-weight: 500;
+        }
+
+        .subject-item .score {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--blue);
+        }
+
+        .subject-item .remarks {
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ATTENDANCE */
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .attendance-subject-item h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .progress-bar-label {
+            font-size: 12px;
+            color: #777;
+            text-align: right;
+        }
+
+        /* SHARED FOOTER & PROGRESS BAR STYLES */
+        .summary-footer {
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .progress-bar-bg {
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            height: 25px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-fg {
+            height: 100%;
+            border-radius: 5px;
+            text-align: center;
+            color: white;
+            line-height: 25px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievement-item {
+            display: flex;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-icon {
+            font-size: 24px;
+            color: #f1c40f;
+            margin-top: 4px;
+        }
+
+        .achievement-details h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .achievement-details p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .achievement-details .date {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/parent_dashboard"><i class="fas fa-chart-line"></i>Dashboard</a>
+        <a href="/child_performance" class="active"><i class="fas fa-graduation-cap"></i>Child's Performance</a>
+        <a href="/parent_settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <main class="content-area">
+        <div class="content-wrapper">
+            <h1>Detailed Performance: <%= child_info.name %></h1>
+
+            <div class="card">
+                <h2 class="section-title">Attendance Summary</h2>
+                <div class="attendance-grid">
+                    <% ['EEC', 'PTIS', 'CHEM', 'PP'].forEach(function(subject) {
+                        let att_data = attendance_summary[subject] || { percentage: 0, present: 0, total: 0 };
+                    %>
+                        <div class="attendance-subject-item">
+                            <h4><%= subject %></h4>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fg" style="width: <%= att_data.percentage %>%; background-color: var(--green);">
+                                    <%= att_data.percentage %>%
+                                </div>
+                            </div>
+                            <div class="progress-bar-label">
+                                Attended <%= att_data.present %> of <%= att_data.total %> classes
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+
+                <div class="summary-footer">
+                    <h3 style="font-size: 16px; margin-bottom: 10px;">Overall Attendance</h3>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fg" style="width: <%= overall_attendance_percentage %>%; background-color: var(--orange);">
+                            <%= overall_attendance_percentage %>%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Academic Details</h2>
+                <div class="subject-item"><span class="name">EEC</span> <span class="score"><%= child_info.eecMarks %></span> <span class="remarks">"<%= child_info.eecRemarks %>"</span></div>
+                <div class="subject-item"><span class="name">PTIS</span> <span class="score"><%= child_info.PTISMarks %></span> <span class="remarks">"<%= child_info.PTISRemarks %>"</span></div>
+                <div class="subject-item"><span class="name">CHEM</span> <span class="score"><%= child_info.CHEMMarks %></span> <span class="remarks">"<%= child_info.CHEMRemarks %>"</span></div>
+                <div class="subject-item"><span class="name">PP</span> <span class="score"><%= child_info.PPMarks %></span> <span class="remarks">"<%= child_info.PPRemarks %>"</span></div>
+
+                <div class="summary-footer">
+                    <h3 style="font-size: 16px; margin-bottom: 10px;">Overall Average Score</h3>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fg" style="width: <%= overall_average_score %>%; background-color: var(--green);">
+                            <%= Number(overall_average_score || 0).toFixed(1) %>%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Approved Achievements</h2>
+                <% if (achievements.length === 0) { %>
+                    <p style="text-align: center; color: #777; padding-top: 15px;">No approved achievements to display.</p>
+                <% } else { %>
+                    <% achievements.forEach(function(item) { %>
+                        <div class="achievement-item">
+                            <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="achievement-details">
+                                <h4><%= item.achievement_title %></h4>
+                                <p class="date">Achieved on: <%= new Date(item.achievement_date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) %></p>
+                                <p><%= item.achievement_description %></p>
+                                <% if (item.file_path) { %>
+                                    <a href="<%= item.file_path %>" target="_blank" style="font-size: 14px; text-decoration: none; color: var(--blue);"><i class="fas fa-paperclip"></i> View Certificate</a>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

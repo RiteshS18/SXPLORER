@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Dashboard - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Caveat+Brush&family=Gugi&family=Grandstander&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #1e272e;
+            --primary: #00b894;
+            --text: #ecf0f1;
+            --blue: #3498db;
+            --red: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('front 2.jpg');
+            display: flex;
+            font-family: "Braah One", sans-serif;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .main-content {
+            margin: 20px 20px 20px 270px;
+            padding: 40px;
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow-y: auto;
+            height: calc(100vh - 40px);
+        }
+
+        .main-content h1 {
+            font-family: "Allerta Stencil", sans-serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .main-content p {
+            font-family: "Caveat Brush", cursive;
+            font-size: 22px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 30px 0;
+        }
+
+        .dashboard-section h3 {
+            font-family: 'Allerta Stencil', sans-serif;
+            font-size: 20px;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-box {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .detail-box.low-attendance {
+            border-color: var(--red);
+        }
+
+        .detail-box.teacher-info {
+            border-color: var(--blue);
+        }
+
+        .detail-box label {
+            display: block;
+            font-family: "Gugi", sans-serif;
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .detail-box .value {
+            font-family: "Allerta Stencil", sans-serif;
+            font-size: 28px;
+            color: #34495e;
+        }
+
+        .detail-box .remarks {
+            font-family: "Caveat Brush", cursive;
+            font-size: 18px;
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="front image .png">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/student_dashboard" class="active"><i class="fas fa-user-circle"></i>My Dashboard</a>
+        <a href="/add_achievement"><i class="fas fa-trophy"></i>My Achievements</a>
+        <a href="/leave_management_student"><i class="fas fa-history"></i>My Leave Requests</a>
+        <a href="/monthly_attendance_report"><i class="fas fa-calendar-alt"></i>Monthly Report</a>
+        <a href="/apply_leave"><i class="fas fa-calendar-plus"></i>Apply for Leave</a>
+        <a href="/student_settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Welcome, <%= student.name %>!</h1>
+        <p>This is your personal dashboard. Here's a summary of your academic performance.</p>
+        <hr>
+        <div class="dashboard-section">
+            <h3>Overview</h3>
+            <div class="details-grid">
+                <div class="detail-box">
+                    <label>Student ID</label>
+                    <div class="value"><%= student.StudentID %></div>
+                </div>
+                <% let attPercent = student.AttendancePercentage || 0; %>
+                <div class="detail-box <%= (attPercent < 75) ? 'low-attendance' : '' %>">
+                    <label>Your Attendance</label>
+                    <div class="value"><%= Number(attPercent).toFixed(2) %>%</div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="dashboard-section">
+            <h3>Your Teacher</h3>
+            <div class="details-grid">
+                <div class="detail-box teacher-info">
+                    <label>Teacher Name</label>
+                    <div class="value"><%= student.teacher_name || 'N/A' %></div>
+                </div>
+                <div class="detail-box teacher-info">
+                    <label>Teacher ID</label>
+                    <div class="value"><%= student.TeacherID || 'N/A' %></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="dashboard-section">
+            <h3>Your Marks & Remarks</h3>
+            <div class="details-grid">
+                <div class="detail-box">
+                    <label>EEC Marks</label>
+                    <div class="value"><%= student.eecMarks %></div>
+                    <p class="remarks"><%= student.eecRemarks %></p>
+                </div>
+                <div class="detail-box">
+                    <label>PTIS Marks</label>
+                    <div class="value"><%= student.PTISMarks %></div>
+                    <p class="remarks"><%= student.PTISRemarks %></p>
+                </div>
+                <div class="detail-box">
+                    <label>CHEM Marks</label>
+                    <div class="value"><%= student.CHEMMarks %></div>
+                    <p class="remarks"><%= student.CHEMRemarks %></p>
+                </div>
+                <div class="detail-box">
+                    <label>PP Marks</label>
+                    <div class="value"><%= student.PPMarks %></div>
+                    <p class="remarks"><%= student.PPRemarks %></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

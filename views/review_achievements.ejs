@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Review Achievements - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Caveat+Brush&family=Gugi&family=Grandstander&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #1e272e;
+            --primary: #00b894;
+            --text: #ecf0f1;
+            --blue: #3498db;
+            --red: #e74c3c;
+            --green: #2ecc71;
+            --orange: #f39c12;
+            --text-dark: #34495e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('/front 2.jpg');
+            display: flex;
+            font-family: "Braah One", sans-serif;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .main-content {
+            margin: 20px 20px 20px 270px;
+            padding: 40px;
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow-y: auto;
+            height: calc(100vh - 40px);
+        }
+
+        h1 {
+            font-family: "Allerta Stencil", sans-serif;
+            color: #2c3e50;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 30px 0;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .review-card h4 {
+            font-family: 'Gugi', sans-serif;
+            margin-bottom: 10px;
+            color: #34495e;
+            font-size: 18px;
+        }
+
+        .review-card .student-name {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .review-card .detail {
+            font-family: sans-serif;
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .review-card .detail strong {
+            color: #333;
+        }
+
+        .review-card .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-family: 'Gugi', sans-serif;
+            font-size: 14px;
+        }
+
+        .btn-approve {
+            background-color: var(--primary);
+        }
+
+        .btn-reject {
+            background-color: var(--red);
+        }
+
+        .btn-file {
+            background-color: var(--blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon.confirm-icon {
+            color: var(--orange);
+        }
+
+        .modal-icon.success {
+            color: var(--green);
+        }
+
+        .modal-icon.error {
+            color: var(--red);
+        }
+
+        .modal-title {
+            font-family: 'Gugi', sans-serif;
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-button {
+            padding: 12px 30px;
+            border-radius: 6px;
+            border: none;
+            font-family: 'Gugi', sans-serif;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .modal-button.confirm-btn {
+            background-color: var(--primary);
+        }
+
+        .modal-button.cancel-btn {
+            background-color: #7f8c8d;
+        }
+
+        .modal-button.success {
+            background-color: var(--green);
+        }
+
+        .modal-button.error {
+            background-color: var(--red);
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/teacher_dashboard"><i class="fas fa-home"></i>Home</a>
+        <a href="/student_management"><i class="fas fa-user-graduate"></i>Student Management</a>
+        <a href="/attendance_management"><i class="fas fa-user-check"></i>Attendance</a>
+        <a href="/review_achievements" class="active"><i class="fas fa-check-double"></i>Review Achievements</a>
+        <a href="/leave_management"><i class="fas fa-calendar-alt"></i>Leave Management</a>
+        <a href="/settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1><i class="fas fa-check-double"></i> Review Student Achievements</h1>
+        <p style="font-family: sans-serif; font-size: 16px; color: #555;">Approve or reject achievement submissions from your students.</p>
+        <hr>
+
+        <% if (pending_achievements.length === 0) { %>
+            <p>There are no pending achievements to review at this time.</p>
+        <% } else { %>
+            <% pending_achievements.forEach(function(item) { %>
+                <div class="review-card">
+                    <h4><%= item.achievement_title %></h4>
+                    <p class="student-name">Submitted by: <%= item.student_name %> (ID: <%= item.student_id %>)</p>
+                    <p class="detail"><strong>Description:</strong> <%= item.achievement_description || 'No description provided.' %></p>
+                    <p class="detail"><strong>Date of Achievement:</strong> <%= new Date(item.achievement_date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) %></p>
+
+                    <form id="form-<%= item.id %>" action="/review_achievements" method="POST" class="actions">
+                        <input type="hidden" name="achievement_id" value="<%= item.id %>">
+                        <input type="hidden" name="action" id="action-<%= item.id %>" value="">
+
+                        <% if (item.file_path) { %>
+                            <a href="<%= item.file_path %>" target="_blank" class="btn btn-file"><i class="fas fa-paperclip"></i> View Attachment</a>
+                        <% } %>
+                        <button type="button" class="btn btn-approve" onclick="showConfirmation(<%= item.id %>, 'Approve')"><i class="fas fa-check"></i> Approve</button>
+                        <button type="button" class="btn btn-reject" onclick="showConfirmation(<%= item.id %>, 'Reject')"><i class="fas fa-times"></i> Reject</button>
+                    </form>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon confirm-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <h3 class="modal-title">Are you sure?</h3>
+            <p id="confirmModalMessage" class="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modalCancelBtn" class="modal-button cancel-btn">Cancel</button>
+                <button id="modalConfirmBtn" class="modal-button confirm-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal for Flash Messages -->
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-box">
+            <div id="alertModalIcon" class="modal-icon"></div>
+            <h3 id="alertModalTitle" class="modal-title"></h3>
+            <p id="alertModalMessage" class="modal-message"></p>
+            <button id="alertModalButton" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmModalMessage = document.getElementById('confirmModalMessage');
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        const cancelBtn = document.getElementById('modalCancelBtn');
+        let currentFormId = null;
+
+        function showConfirmation(achievementId, action) {
+            currentFormId = `form-${achievementId}`;
+            if (action === 'Approve') {
+                confirmModalMessage.textContent = 'Do you want to approve this achievement? This action cannot be undone.';
+                confirmBtn.style.backgroundColor = 'var(--primary)';
+                confirmBtn.textContent = 'Yes, Approve';
+            } else {
+                confirmModalMessage.textContent = 'Do you want to reject this achievement? This action cannot be undone.';
+                confirmBtn.style.backgroundColor = 'var(--red)';
+                confirmBtn.textContent = 'Yes, Reject';
+            }
+            document.getElementById(`action-${achievementId}`).value = action;
+            confirmModal.classList.add('show');
+        }
+
+        confirmBtn.addEventListener('click', () => {
+            if (currentFormId) {
+                document.getElementById(currentFormId).submit();
+            }
+        });
+        cancelBtn.addEventListener('click', () => {
+            confirmModal.classList.remove('show');
+        });
+        confirmModal.addEventListener('click', (event) => {
+            if (event.target === confirmModal) {
+                confirmModal.classList.remove('show');
+            }
+        });
+
+        const alertModal = document.getElementById('alertModal');
+        const alertButton = document.getElementById('alertModalButton');
+
+        function showAlert(type, title, message) {
+            const modalIcon = document.getElementById('alertModalIcon');
+            const modalTitle = document.getElementById('alertModalTitle');
+            const modalMessage = document.getElementById('alertModalMessage');
+
+            modalIcon.className = 'modal-icon';
+            alertButton.className = 'modal-button';
+
+            if (type === 'success') {
+                modalIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                modalIcon.classList.add('success');
+                alertButton.classList.add('success');
+            } else {
+                modalIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                modalIcon.classList.add('error');
+                alertButton.classList.add('error');
+            }
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            alertModal.classList.add('show');
+        }
+
+        if (alertButton) {
+            alertButton.addEventListener('click', () => {
+                alertModal.classList.remove('show');
+            });
+        }
+        if (alertModal) {
+            alertModal.addEventListener('click', (event) => {
+                if (event.target === alertModal) {
+                    alertModal.classList.remove('show');
+                }
+            });
+        }
+
+        <% if (flashMessage) { %>
+            document.addEventListener('DOMContentLoaded', () => {
+                showAlert("<%= flashMessage.type %>", "<%= flashMessage.type === 'success' ? 'Success!' : 'Alert' %>", "<%= flashMessage.text %>");
+            });
+        <% } %>
+    </script>
+</body>
+
+</html>

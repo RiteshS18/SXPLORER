@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Leave History - Sxplorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Gugi&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    :root { --primary: #1abc9c; --text: #ecf0f1; --percentage: <%= attendance %>; --green: #2ecc71; --red: #e74c3c; --orange: #f39c12; --bg-dark: #1e272e; --text-dark: #34495e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-image: url("/front 2.jpg"); font-family: "Poppins", sans-serif; background-size: cover; background-attachment: fixed; background-position: center; display: flex; }
+    .sidebar { width: 250px; background-color: #1ed497; height: 100vh; position: fixed; padding-top: 30px; display: flex; flex-direction: column; }
+    .sidebar h2 { font-family: "Bagel Fat One", cursive; color: var(--text); text-align: center; margin-bottom: 30px; font-size: 26px; letter-spacing: 1px; }
+    .sidebar a { color: var(--text); padding: 15px 25px; text-decoration: none; font-size: 16px; font-family: "Gugi", sans-serif; display: flex; align-items: center; transition: 0.3s; border-left: 4px solid transparent; }
+    .sidebar a i { margin-right: 12px; font-size: 18px; width: 20px; text-align: center; }
+    .sidebar a:hover, .sidebar a.active { background-color: #34495e; border-left: 4px solid var(--bg-dark); }
+    .main-content { margin: 20px 20px 20px 270px; padding: 40px; flex: 1; background-color: rgba(255, 255, 255, 0.9); border-radius: 10px; overflow-y: auto; height: calc(100vh - 40px); }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+    .page-header h1 { font-family: "Allerta Stencil", sans-serif; font-size: 28px; color: #2c3e50; }
+    .circular-progress { width: 110px; height: 110px; border-radius: 50%; background: conic-gradient(var(--primary) calc(var(--percentage) * 1%), #e0e0e0 0); display: inline-flex; align-items: center; justify-content: center; position: relative; }
+    .circular-progress::before { content: ""; position: absolute; width: 85px; height: 85px; border-radius: 50%; background-color: #fff; z-index: 1; }
+    .progress-value { position: relative; color: #34495e; font-family: "Allerta Stencil", sans-serif; font-size: 26px; z-index: 2; }
+    .progress-label { font-family: "Gugi", sans-serif; font-size: 12px; color: #555; }
+    .leave-balances { margin-bottom: 30px; }
+    .leave-balances h2 { font-size: 20px; margin-bottom: 15px; color: #2c3e50; font-family: 'Allerta Stencil', sans-serif; }
+    .progress-bar-group { margin-bottom: 10px; }
+    .progress-bar-group label { font-family: 'Gugi', sans-serif; font-size: 14px; display: block; margin-bottom: 5px; }
+    .progress-bar { background-color: #dfe6e9; border-radius: 20px; overflow: hidden; height: 20px; }
+    .progress-bar-fill { height: 100%; text-align: center; color: white; line-height: 20px; font-size: 13px; font-family: sans-serif; transition: width 0.5s ease, background-color 0.5s ease; }
+    .progress-bar-fill.normal { background-color: var(--primary); }
+    .progress-bar-fill.warning { background-color: var(--orange); }
+    .progress-bar-fill.critical { background-color: var(--red); }
+    .leave-history h2 { font-size: 20px; margin-bottom: 15px; color: #2c3e50; font-family: 'Allerta Stencil', sans-serif; }
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-family: sans-serif; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
+    .status-cell, .action-cell { text-align: center; }
+    .status-tag { display: inline-block; padding: 5px 15px; border-radius: 15px; color: white; font-size: 12px; font-weight: 600; text-transform: uppercase; min-width: 95px; text-align: center; }
+    thead th { background-color: #34495e; color: white; }
+    tbody tr:nth-of-type(even) { background-color: #f3f3f3; }
+    .status-approved { background-color: var(--green); }
+    .status-declined { background-color: var(--red); }
+    .status-pending { background-color: var(--orange); }
+    .action-buttons { display: inline-flex; gap: 8px; }
+    .action-buttons a, .action-buttons button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; border: none; cursor: pointer; border-radius: 5px; color: white; text-decoration: none; font-size: 13px; transition: opacity 0.3s; font-family: 'Poppins', sans-serif; }
+    .action-buttons a:hover, .action-buttons button:hover { opacity: 0.8; }
+    .edit-btn { background-color: var(--primary); }
+    .delete-btn { background-color: var(--red); }
+ 
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none; justify-content: center; align-items: center;
+      z-index: 1000; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.show { display: flex; opacity: 1; }
+    .modal-box {
+      background: white; border-radius: 10px; width: 90%; max-width: 450px;
+      text-align: center; padding: 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      transform: scale(0.9); transition: transform 0.3s ease;
+    }
+    .modal-overlay.show .modal-box { transform: scale(1); }
+    
+    .modal-icon { font-size: 50px; margin-bottom: 20px; }
+    .modal-icon.success { color: var(--green); }
+    .modal-icon.error { color: var(--red); }
+    .modal-title { font-family: 'Gugi', sans-serif; font-size: 22px; color: var(--text-dark); margin-bottom: 10px; }
+    .modal-message { font-family: 'Poppins', sans-serif; font-size: 16px; color: #555; margin-bottom: 30px; }
+    .modal-button { display: inline-block; padding: 12px 30px; border-radius: 6px; border: none; font-family: 'Gugi', sans-serif; font-size: 16px; color: white; cursor: pointer; transition: opacity 0.3s; }
+    .modal-button:hover { opacity: 0.9; }
+    .modal-button.success { background-color: var(--green); }
+    .modal-button.error { background-color: var(--red); }
+    
+    .confirm-modal-icon { font-size: 50px; margin-bottom: 20px; color: var(--orange); }
+    .confirm-modal-buttons { display: flex; justify-content: center; gap: 15px; }
+    .confirm-modal-button {
+      padding: 10px 25px; border-radius: 6px; border: 2px solid;
+      font-family: 'Gugi', sans-serif; font-size: 16px; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .confirm-btn-yes {
+      background-color: var(--red); color: white; border-color: var(--red);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .confirm-btn-yes:hover { background-color: white; color: var(--red); }
+    .confirm-btn-no {
+      background-color: #bdc3c7; color: white; border-color: #bdc3c7;
+    }
+    .confirm-btn-no:hover { background-color: white; color: #bdc3c7; }
+  </style>
+  <link rel="icon" type="image/png" href="/front image .png">
+</head>
+<body>
+  <div class="sidebar"> 
+    <h2 style="text-align: center;"> 
+      <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span> 
+    </h2> 
+    <a href="/student_dashboard"><i class="fas fa-user-circle"></i>My Dashboard</a> 
+    <a href="/add_achievement"><i class="fas fa-trophy"></i>My Achievements</a> 
+    <a href="/leave_management_student" class="active"><i class="fas fa-history"></i>My Leave Requests</a> 
+    <a href="/monthly_attendance_report"><i class="fas fa-calendar-alt"></i>Monthly Report</a> 
+    <a href="/apply_leave"><i class="fas fa-calendar-plus"></i>Apply for Leave</a> 
+    <a href="/student_settings"><i class="fas fa-cog"></i>Settings</a> 
+    <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a> 
+  </div>
+
+  <div class="main-content">
+    <div class="page-header"> 
+      <h1>My Leave Requests</h1> 
+      <div class="progress-wrapper" style="text-align: center;"> 
+        <div class="circular-progress"><span class="progress-value"><%= Number(attendance || 0).toFixed(1) %>%</span></div> 
+        <p class="progress-label">Your Attendance</p> 
+      </div> 
+    </div>
+
+    <div class="leave-balances"> 
+      <h2>Leave Balances</h2> 
+      <% Object.keys(leave_balances).forEach(function(type) { 
+          let balance = leave_balances[type];
+          let taken_percent = (balance.total > 0) ? ((balance.taken / balance.total) * 100) : 0; 
+          let color_class = 'normal'; 
+          if (taken_percent >= 90) { 
+            color_class = 'critical'; 
+          } else if (taken_percent >= 75) { 
+            color_class = 'warning'; 
+          } 
+      %> 
+        <div class="progress-bar-group"> 
+          <label><%= type %> Leave</label> 
+          <div class="progress-bar">
+            <div class="progress-bar-fill <%= color_class %>" style="width: <%= taken_percent %>%"> 
+              <%= balance.taken %> / <%= balance.total %> Taken 
+            </div>
+          </div> 
+        </div> 
+      <% }); %> 
+    </div>
+
+    <div class="leave-history">
+      <h2>Request History</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Leave Type</th><th>Dates</th><th>Total Days</th><th>Reason</th>
+              <th class="status-cell">Status</th><th class="action-cell">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (leave_history.length > 0) { %>
+              <% leave_history.forEach(function(request) { %>
+                <tr>
+                  <td><%= request.leave_type %></td>
+                  <td><%= new Date(request.start_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %> to <%= new Date(request.end_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %></td>
+                  <td><%= request.total_days %></td>
+                  <td><%= request.reason %></td>
+                  <td class="status-cell"><span class="status-tag status-<%= request.status.toLowerCase() %>"><%= request.status %></span></td>
+                  <td class="action-cell">
+                    <div class="action-buttons">
+                    <% if (request.status === 'Pending' || request.is_editable === 1) { %>
+                      <a href="/edit_leave_request/<%= request.id %>" class="edit-btn"><i class="fas fa-edit"></i> Edit</a>
+                      <button type="button" class="delete-btn" data-delete-url="/delete_leave_request/<%= request.id %>">
+                          <i class="fas fa-trash-alt"></i> Delete
+                      </button>
+                    <% } else { %>
+                      <span>-</span>
+                    <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr><td colspan="6" style="text-align:center;">You have not submitted any leave requests yet.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Modal -->
+  <div id="alertModal" class="modal-overlay">
+    <div class="modal-box">
+      <div id="alertModalIcon" class="modal-icon"></div>
+      <h3 id="alertModalTitle" class="modal-title"></h3>
+      <p id="alertModalMessage" class="modal-message"></p>
+      <button id="alertModalButton" class="modal-button">OK</button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="confirm-modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3 class="modal-title">Confirm Deletion</h3>
+      <p class="modal-message">Are you sure you want to delete this leave request? This action cannot be undone.</p>
+      <div class="confirm-modal-buttons">
+        <button id="confirmBtnNo" class="confirm-modal-button confirm-btn-no">Cancel</button>
+        <a href="#" id="confirmBtnYes" class="confirm-modal-button confirm-btn-yes">Yes, Delete</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const alertModal = document.getElementById('alertModal');
+      const alertModalButton = document.getElementById('alertModalButton');
+
+      function showAlert(type, title, message) { 
+        const modalIcon=document.getElementById('alertModalIcon');
+        const modalTitle=document.getElementById('alertModalTitle');
+        const modalMessage=document.getElementById('alertModalMessage');
+        
+        modalIcon.className='modal-icon';
+        alertModalButton.className='modal-button';
+
+        if(type==='success'){
+          modalIcon.innerHTML='<i class="fas fa-check-circle"></i>';
+          modalIcon.classList.add('success');
+          alertModalButton.classList.add('success');
+        }else{
+          modalIcon.innerHTML='<i class="fas fa-times-circle"></i>';
+          modalIcon.classList.add('error');
+          alertModalButton.classList.add('error');
+        }
+        modalTitle.textContent=title;
+        modalMessage.textContent=message;
+        alertModal.classList.add('show');
+      }
+
+      if (alertModalButton) { 
+        alertModalButton.addEventListener('click', () => alertModal.classList.remove('show')); 
+      }
+      if (alertModal) { 
+        alertModal.addEventListener('click', (event) => { 
+          if (event.target === alertModal) alertModal.classList.remove('show'); 
+        }); 
+      }
+
+      <% if (flashMessage) { %>
+        showAlert("<%= flashMessage.type %>", "<%= flashMessage.type === 'success' ? 'Action Complete!' : 'Alert' %>", "<%= flashMessage.text %>");
+      <% } %>
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmBtnYes = document.getElementById('confirmBtnYes');
+      const confirmBtnNo = document.getElementById('confirmBtnNo');
+      const deleteButtons = document.querySelectorAll('.delete-btn');
+
+      deleteButtons.forEach(button => {
+        button.addEventListener('click', function(event) {
+          event.preventDefault();
+          const deleteUrl = this.dataset.deleteUrl;
+          confirmBtnYes.href = deleteUrl;
+          confirmModal.classList.add('show');
+        });
+      });
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove('show');
+      }
+
+      confirmBtnNo.addEventListener('click', closeConfirmModal);
+      confirmModal.addEventListener('click', (event) => {
+        if (event.target === confirmModal) {
+          closeConfirmModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

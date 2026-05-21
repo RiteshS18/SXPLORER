@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>View Student Details - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gugi&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --text-dark: #34495e;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --green: #2ecc71;
+            --blue: #3498db;
+            --red: #e74c3c;
+            --orange: #f39c12;
+            --bg-dark: #1e272e;
+            --text: #ecf0f1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            background-image: url('/front 2.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .content-area {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .content-box {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .back-btn {
+            background-color: #7f8c8d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--blue);
+            padding-bottom: 10px;
+        }
+
+        .profile-info-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .profile-info-item i {
+            color: var(--blue);
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        .profile-info-item .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .profile-info-item .value {
+            color: var(--text-dark);
+        }
+
+        .marks-list .subject {
+            display: grid;
+            grid-template-columns: 100px 80px 1fr;
+            gap: 20px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .marks-list .subject .name {
+            font-weight: 500;
+        }
+
+        .marks-list .subject .score {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--blue);
+            text-align: justify;
+        }
+
+        .marks-list .subject .remarks {
+            font-style: italic;
+            color: #666;
+            text-align: right;
+        }
+
+        .marks-list .subject:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-item i {
+            color: #f1c40f;
+            font-size: 20px;
+            margin-top: 4px;
+        }
+
+        .achievement-details h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .achievement-details .date {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        .achievement-details .description {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .status-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        .status-approved {
+            background-color: var(--green);
+        }
+
+        .status-rejected {
+            background-color: var(--red);
+        }
+
+        .status-pending {
+            background-color: var(--orange);
+        }
+
+        @media (max-width: 1200px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/teacher_dashboard"><i class="fas fa-home"></i>Home</a>
+        <a href="/student_management" class="active"><i class="fas fa-user-graduate"></i>Student Management</a>
+        <a href="/attendance_management"><i class="fas fa-user-check"></i>Attendance</a>
+        <a href="/review_achievements"><i class="fas fa-check-double"></i>Review Achievements</a>
+        <a href="/leave_management"><i class="fas fa-calendar-alt"></i>Leave Management</a>
+        <a href="/settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <main class="content-area">
+        <div class="content-box">
+            <div class="page-header">
+                <h1>Student Profile: <%= student.name %></h1>
+                <a href="/student_management" class="back-btn"><i class="fas fa-arrow-left"></i> Back to List</a>
+            </div>
+
+            <div class="details-grid">
+                <!-- Left Column: Profile Card -->
+                <div class="card">
+                    <h3>Student Information</h3>
+                    <div class="profile-info-item"><i class="fas fa-id-card"></i>
+                        <div>
+                            <div class="label">Student ID</div>
+                            <div class="value"><%= student.StudentID %></div>
+                        </div>
+                    </div>
+                    <div class="profile-info-item"><i class="fas fa-user-shield"></i>
+                        <div>
+                            <div class="label">Parent ID</div>
+                            <div class="value"><%= student.ParentID %></div>
+                        </div>
+                    </div>
+                    <div class="profile-info-item"><i class="fas fa-phone"></i>
+                        <div>
+                            <div class="label">Student Phone</div>
+                            <div class="value"><%= student.StudentPhno || 'N/A' %></div>
+                        </div>
+                    </div>
+                    <div class="profile-info-item"><i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <div class="label">Parent Phone</div>
+                            <div class="value"><%= student.ParentPhno %></div>
+                        </div>
+                    </div>
+                    <div class="profile-info-item"><i class="fas fa-chart-pie"></i>
+                        <div>
+                            <div class="label">Overall Attendance</div>
+                            <div class="value"><%= (student.AttendancePercentage || 0).toFixed(2) %>%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Academic & Achievements -->
+                <div>
+                    <div class="card" style="margin-bottom: 30px;">
+                        <h3>Academic Performance</h3>
+                        <div class="marks-list">
+                            <div class="subject">
+                                <span class="name">EEC</span>
+                                <span class="score"><%= student.eecMarks %></span>
+                                <span class="remarks">"<%= student.eecRemarks %>"</span>
+                            </div>
+                            <div class="subject">
+                                <span class="name">PTIS</span>
+                                <span class="score"><%= student.PTISMarks %></span>
+                                <span class="remarks">"<%= student.PTISRemarks %>"</span>
+                            </div>
+                            <div class="subject">
+                                <span class="name">CHEM</span>
+                                <span class="score"><%= student.CHEMMarks %></span>
+                                <span class="remarks">"<%= student.CHEMRemarks %>"</span>
+                            </div>
+                            <div class="subject">
+                                <span class="name">PP</span>
+                                <span class="score"><%= student.PPMarks %></span>
+                                <span class="remarks">"<%= student.PPRemarks %>"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Submitted Achievements</h3>
+                        <% if (achievements.length === 0) { %>
+                            <p style="text-align: center; color: #777;">This student has not submitted any achievements.</p>
+                        <% } else { %>
+                            <% achievements.forEach(function(item) { %>
+                                <div class="achievement-item">
+                                    <i class="fas fa-trophy"></i>
+                                    <div class="achievement-details">
+                                        <h4>
+                                            <%= item.achievement_title %>
+                                            <span class="status-tag status-<%= item.status.toLowerCase() %>"><%= item.status %></span>
+                                        </h4>
+                                        <p class="date">Submitted on: <%= new Date(item.submission_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %></p>
+                                        <p class="description"><%= item.achievement_description %></p>
+                                        <% if (item.file_path) { %>
+                                            <a href="<%= item.file_path %>" target="_blank" style="font-size:13px;"><i class="fas fa-paperclip"></i> View Attachment</a>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

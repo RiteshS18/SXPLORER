@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Achievements - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Caveat+Brush&family=Gugi&family=Grandstander&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root { --bg-dark: #1e272e; --primary: #00b894; --text: #ecf0f1; --blue: #3498db; --red: #e74c3c; --orange: #f39c12; --grey: #95a5a6; --green: #2ecc71; --text-dark: #34495e; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-image: url('/front 2.jpg'); display: flex; font-family: "Braah One", sans-serif; background-size: cover; background-attachment: fixed; background-position: center; margin: 0; }
+        .sidebar { width: 250px; background-color: #1ed497; height: 100vh; position: fixed; padding-top: 30px; display: flex; flex-direction: column; }
+        .sidebar h2 { font-family: "Bagel Fat One", cursive; color: var(--text); text-align: center; margin-bottom: 30px; font-size: 26px; letter-spacing: 1px; }
+        .sidebar a { color: var(--text); padding: 15px 25px; text-decoration: none; font-size: 16px; font-family: "Gugi", sans-serif; display: flex; align-items: center; transition: all 0.3s ease; border-left: 4px solid transparent; }
+        .sidebar a i { margin-right: 12px; font-size: 18px; width: 20px; text-align: center; }
+        .sidebar a:hover, .sidebar a.active { background-color: #34495e; border-left: 4px solid var(--bg-dark); }
+        .main-content { margin: 20px 20px 20px 270px; padding: 40px; flex: 1; background-color: rgba(255, 255, 255, 0.9); border-radius: 10px; overflow-y: auto; height: calc(100vh - 40px); }
+        h1, h3 { font-family: "Allerta Stencil", sans-serif; color: #2c3e50; }
+        hr { border: 0; height: 1px; background-color: #ddd; margin: 30px 0; }
+        .form-container { background-color: #f9f9f9; padding: 25px; border-radius: 8px; border-left: 5px solid var(--primary); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-family: "Gugi", sans-serif; font-size: 16px; color: #777; margin-bottom: 8px; }
+        .form-group input[type="text"], .form-group input[type="date"], .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: sans-serif; font-size: 14px; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .btn-submit { background-color: var(--primary); color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-family: "Gugi", sans-serif; font-size: 16px; transition: background-color 0.3s; }
+        .btn-submit:hover { background-color: #00a884; }
+        .achievements-list { margin-top: 30px; }
+        .achievement-item { background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .achievement-item .details { flex: 1; }
+        .achievement-item .details h4 { font-family: 'Gugi', sans-serif; margin-bottom: 5px; color: #34495e; }
+        .achievement-item .details p { font-family: sans-serif; color: #555; font-size: 14px; margin-bottom: 8px; }
+        .achievement-item .details .file-link a { color: var(--blue); text-decoration: none; }
+        .achievement-item .status-badge { padding: 5px 12px; border-radius: 15px; font-family: 'Gugi', sans-serif; font-size: 12px; color: white; white-space: nowrap; }
+        .status-Pending { background-color: var(--orange); }
+        .status-Approved { background-color: var(--primary); }
+        .status-Rejected { background-color: var(--red); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-box { background: white; border-radius: 10px; width: 90%; max-width: 450px; text-align: center; padding: 30px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); transform: scale(0.9); transition: transform 0.3s ease; }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        .modal-icon { font-size: 50px; margin-bottom: 20px; }
+        .modal-icon.success { color: var(--green); }
+        .modal-icon.error { color: var(--red); }
+        .modal-title { font-family: 'Gugi', sans-serif; font-size: 22px; color: var(--text-dark); margin-bottom: 10px; }
+        .modal-message { font-family: 'Poppins', sans-serif; font-size: 16px; color: #555; margin-bottom: 30px; }
+        .modal-button { display: inline-block; padding: 12px 30px; border-radius: 6px; border: none; font-family: 'Gugi', sans-serif; font-size: 16px; color: white; cursor: pointer; transition: opacity 0.3s; }
+        .modal-button:hover { opacity: 0.9; }
+        .modal-button.success { background-color: var(--green); }
+        .modal-button.error { background-color: var(--red); }
+
+        .required-field::after {
+            content: " *";
+            color: var(--red);
+            font-weight: bold;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/student_dashboard"><i class="fas fa-user-circle"></i>My Dashboard</a>
+        <a href="/add_achievement" class="active"><i class="fas fa-trophy"></i>My Achievements</a>
+        <a href="/leave_management_student"><i class="fas fa-history"></i>My Leave Requests</a>
+        <a href="/monthly_attendance_report"><i class="fas fa-calendar-alt"></i>Monthly Report</a>
+        <a href="/apply_leave"><i class="fas fa-calendar-plus"></i>Apply for Leave</a>
+        <a href="/student_settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1><i class="fas fa-trophy"></i> My Achievements</h1>
+        <p style="font-family: sans-serif; font-size: 16px; color: #555;">Submit your achievements and see their review status here.</p>
+        <hr>
+
+        <div class="form-container">
+            <h3>Submit a New Achievement</h3>
+            <form action="/add_achievement" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title" class="required-field">Achievement Title</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="description" class="required-field">Description</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="date" class="required-field">Date of Achievement</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                     <label for="achievementFile" class="required-field">Upload Certificate/Photo</label>
+                    <input type="file" id="achievementFile" name="achievementFile" required>
+                </div>
+                <button type="submit" name="submit_achievement" class="btn-submit">Submit for Review</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <div class="achievements-list">
+            <h3>Your Submissions</h3>
+            <% if (achievements.length === 0) { %>
+                <p>You have not submitted any achievements yet.</p>
+            <% } else { %>
+                <% achievements.forEach(function(item) { %>
+                    <div class="achievement-item">
+                        <div class="details">
+                            <h4><%= item.achievement_title %></h4>
+                            <p><%= item.achievement_description %></p>
+                            <p class="file-link">
+                                <strong>Date:</strong> <%= new Date(item.achievement_date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) %>
+                                <% if (item.file_path) { %>
+                                    | <a href="<%= item.file_path %>" target="_blank"><i class="fas fa-paperclip"></i> View Attachment</a>
+                                <% } %>
+                            </p>
+                        </div>
+                        <div class="status-badge status-<%= item.status %>">
+                            <%= item.status %>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } %>
+        </div>
+    </div>
+
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-box">
+            <div id="modalIcon" class="modal-icon"></div>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalMessage" class="modal-message"></p>
+            <button id="modalButton" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalOverlay = document.getElementById('alertModal');
+            const modalButton = document.getElementById('modalButton');
+
+            function showAlert(type, title, message) {
+                const modalIcon = document.getElementById('modalIcon');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalMessage = document.getElementById('modalMessage');
+
+                modalIcon.className = 'modal-icon';
+                modalButton.className = 'modal-button';
+
+                if (type === 'success') {
+                    modalIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                    modalIcon.classList.add('success');
+                    modalButton.classList.add('success');
+                } else {
+                    modalIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                    modalIcon.classList.add('error');
+                    modalButton.classList.add('error');
+                }
+
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modalOverlay.classList.add('show');
+            }
+
+            if (modalButton) {
+                modalButton.addEventListener('click', () => {
+                    modalOverlay.classList.remove('show');
+                });
+            }
+
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', (event) => {
+                    if (event.target === modalOverlay) {
+                        modalOverlay.classList.remove('show');
+                    }
+                });
+            }
+
+            <% if (flashMessage) { %>
+                showAlert("<%= flashMessage.type %>", "<%= flashMessage.type === 'success' ? 'Success!' : 'Oops!' %>", "<%= flashMessage.text %>");
+            <% } %>
+        });
+    </script>
+</body>
+
+</html>

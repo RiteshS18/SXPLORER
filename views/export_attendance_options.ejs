@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Attendance Export Options - Sxplorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Gugi&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00b894;
+      --text-dark: #34495e;
+      --text: #ecf0f1;
+      --bg-dark: #1e272e;
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --orange: #f39c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      background-image: url('/front 2.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1ed497;
+      height: 100vh;
+      position: fixed;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      font-family: "Bagel Fat One", cursive;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .sidebar a {
+      color: var(--text);
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-family: "Gugi", sans-serif;
+      display: flex;
+      align-items: center;
+      transition: 0.3s;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar a i {
+      margin-right: 12px;
+      font-size: 18px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #34495e;
+      border-left: 4px solid var(--bg-dark);
+    }
+
+    .main-content {
+      margin: 20px 20px 20px 270px;
+      padding: 40px;
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      overflow-y: auto;
+      height: calc(100vh - 40px);
+    }
+
+    .main-content h1,
+    .main-content h2 {
+      font-family: "Allerta Stencil", sans-serif;
+      color: #2c3e50;
+    }
+
+    .main-content h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .main-content h2 {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #7f8c8d;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 35px;
+    }
+
+    legend {
+      font-family: "Allerta Stencil", sans-serif;
+      font-size: 20px;
+      color: #2c3e50;
+      padding: 0 10px;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    select {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+    }
+
+    .form-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: opacity 0.3s;
+    }
+
+    .form-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2 style="text-align: center;">
+      <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+    </h2>
+    <a href="/teacher_dashboard"><i class="fas fa-home"></i>Home</a>
+    <a href="/student_management"><i class="fas fa-user-graduate"></i>Student Management</a>
+    <a href="/attendance_management" class="active"><i class="fas fa-user-check"></i>Attendance</a>
+    <a href="/review_achievements"><i class="fas fa-check-double"></i>Review Achievements</a>
+    <a href="/leave_management"><i class="fas fa-calendar-alt"></i>Leave Management</a>
+    <a href="/settings"><i class="fas fa-cog"></i>Settings</a>
+    <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+
+  <div class="main-content">
+    <h1>Attendance PDF Export Options</h1>
+    <h2>Report Period: <%= monthName %>, <%= year %></h2>
+
+    <!-- Section 1: Individual Student Report -->
+    <fieldset>
+      <legend>Individual Student Report</legend>
+      <p>Generate a detailed monthly attendance calendar for a single student.</p><br>
+      <form action="/generate_individual_attendance_pdf" method="POST" target="_blank">
+        <input type="hidden" name="month" value="<%= month %>">
+        <input type="hidden" name="year" value="<%= year %>">
+
+        <div class="form-group">
+          <label for="student_id_select">Select Student:</label>
+          <select name="student_id" id="student_id_select" required>
+            <option value="">-- Choose a student --</option>
+            <% students.forEach(function(student) { %>
+              <option value="<%= student.StudentID %>">
+                <%= student.name %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+        <button type="submit" class="form-btn" style="background-color: var(--primary);"><i class="fas fa-user-circle"></i> Generate Individual Report</button>
+      </form>
+    </fieldset>
+
+    <!-- Section 2: Bulk Report (All Students) -->
+    <fieldset>
+      <legend>Bulk Report (All Students)</legend>
+      <p>Generate a monthly attendance report containing all of your students.</p><br>
+      <a href="/export_handler?month=<%= month %>&year=<%= year %>&format=pdf" class="form-btn" style="background-color: #c0392b;" target="_blank">
+        <i class="fas fa-users"></i> Generate Bulk Report
+      </a>
+    </fieldset>
+  </div>
+</body>
+
+</html>

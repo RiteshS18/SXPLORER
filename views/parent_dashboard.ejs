@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Parent Dashboard - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gugi&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --text-dark: #34495e;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --orange: #f39c12;
+            --blue: #3498db;
+            --bg-dark: #1e272e;
+            --text: #ecf0f1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            background-image: url('front 2.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding-top: 30px;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .content-area {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .content-wrapper h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-item i {
+            font-size: 22px;
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            color: #fff;
+            margin-right: 15px;
+        }
+
+        .stat-item .info .value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .stat-item .info .label {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .icon-attendance {
+            background-color: var(--blue);
+        }
+
+        .icon-approved {
+            background-color: var(--green);
+        }
+
+        .icon-pending {
+            background-color: var(--orange);
+        }
+
+        .icon-declined {
+            background-color: var(--red);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #f0f0f0;
+            margin: 20px 0;
+        }
+
+        .progress-bar-group {
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .progress-bar-bg {
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            height: 22px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar-fg {
+            height: 100%;
+            background-color: var(--blue);
+            border-radius: 5px;
+            text-align: center;
+            color: white;
+            line-height: 22px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+         .teacher-info-item {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+        .teacher-info-item i {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+        .teacher-info-item strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="front image .png">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/parent_dashboard" class="active"><i class="fas fa-chart-line"></i>Dashboard</a>
+        <a href="/child_performance"><i class="fas fa-graduation-cap"></i>Child's Performance</a>
+        <a href="/parent_settings"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <main class="content-area">
+        <div class="content-wrapper">
+            <h1>Welcome, Parent of <%= child_info.name %>!</h1>
+            <div class="dashboard-grid">
+                <div>
+                  <div class="card">
+                      <h2 class="section-title">Key Statistics</h2>
+                      <div class="stat-item">
+                          <i class="fas fa-user-check icon-attendance"></i>
+                          <div class="info">
+                              <div class="value"><%= Number(child_info.AttendancePercentage || 0).toFixed(1) %>%</div>
+                              <div class="label">Overall Attendance</div>
+                          </div>
+                      </div>
+                      <hr>
+                      <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">Leave Summary</h3>
+                      <div class="stat-item">
+                          <i class="fas fa-check icon-approved"></i>
+                          <div class="info">
+                              <div class="value"><%= leave_stats.Approved %></div>
+                              <div class="label">Approved</div>
+                          </div>
+                      </div>
+                      <div class="stat-item">
+                          <i class="fas fa-hourglass-half icon-pending"></i>
+                          <div class="info">
+                              <div class="value"><%= leave_stats.Pending %></div>
+                              <div class="label">Pending</div>
+                          </div>
+                      </div>
+                      <div class="stat-item">
+                          <i class="fas fa-times icon-declined"></i>
+                          <div class="info">
+                              <div class="value"><%= leave_stats.Declined %></div>
+                              <div class="label">Declined</div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="card">
+                      <h2 class="section-title">Assigned Teacher Information</h2>
+                      <div class="teacher-info-item">
+                          <i class="fas fa-user-tie"></i>
+                          <div>
+                              <strong>Name:</strong> <%= teacher_info.name %>
+                          </div>
+                      </div>
+                       <div class="teacher-info-item">
+                          <i class="fas fa-id-badge"></i>
+                          <div>
+                              <strong>Teacher ID:</strong> <%= teacher_info.id %>
+                          </div>
+                      </div>
+                      <div class="teacher-info-item">
+                          <i class="fas fa-phone-alt"></i>
+                          <div>
+                              <strong>Phone:</strong> <%= teacher_info.phone %>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="card">
+                      <h2 class="section-title">Academic Performance</h2>
+                      <div class="progress-bar-group">
+                          <label>EEC Marks</label>
+                          <div class="progress-bar-bg">
+                              <div class="progress-bar-fg" style="width: <%= child_info.eecMarks || 0 %>%;"><%= child_info.eecMarks || 0 %>%</div>
+                          </div>
+                      </div>
+                      <div class="progress-bar-group">
+                          <label>PTIS Marks</label>
+                          <div class="progress-bar-bg">
+                              <div class="progress-bar-fg" style="width: <%= child_info.PTISMarks || 0 %>%;"><%= child_info.PTISMarks || 0 %>%</div>
+                          </div>
+                      </div>
+                      <div class="progress-bar-group">
+                          <label>CHEM Marks</label>
+                          <div class="progress-bar-bg">
+                              <div class="progress-bar-fg" style="width: <%= child_info.CHEMMarks || 0 %>%;"><%= child_info.CHEMMarks || 0 %>%</div>
+                          </div>
+                      </div>
+                      <div class="progress-bar-group">
+                          <label>PP Marks</label>
+                          <div class="progress-bar-bg">
+                              <div class="progress-bar-fg" style="width: <%= child_info.PPMarks || 0 %>%;"><%= child_info.PPMarks || 0 %>%</div>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

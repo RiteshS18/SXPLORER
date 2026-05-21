@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sxplorer</title>
+
+  <!-- Linking CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&display=swap" rel="stylesheet">
+  <link href='https://fonts.googleapis.com/css?family=Allerta Stencil' rel='stylesheet'>
+  <link href='https://fonts.googleapis.com/css?family=Caveat Brush' rel='stylesheet'>
+  <link href='https://fonts.googleapis.com/css?family=Gugi' rel='stylesheet'>
+  <link href='https://fonts.googleapis.com/css?family=Grandstander' rel='stylesheet'>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="front image .png" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header container-fluid d-flex flex-wrap align-items-center p-3">
+    <img src="front image .png" alt="Logo" width="80" height="80" class="img-fluid me-3" />
+    <div>
+      <h1 class="hed1 d-inline">S</h1>
+      <h2 class="hed d-inline">xplorer -</h2>
+      <h3 class="hed2 m-0">Be informed.</h3>
+      <h3 class="hed2 m-0">Be involved.</h3>
+      <h3 class="hed2 m-0">Be inspired.</h3>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="side1 container-fluid py-2 d-flex justify-content-between flex-wrap">
+    <div class="nav-left d-flex flex-wrap gap-2">
+      <a href="#home" class="nav-link">Home</a>
+      <span class="separator d-none d-md-inline">|</span>
+      <a href="#about" class="nav-link">About Us</a>
+      <span class="separator d-none d-md-inline">|</span>
+      <a href="#enquiry" class="nav-link">Enquiry</a>
+      <span class="separator d-none d-md-inline">|</span>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-right d-flex gap-2">
+      <a href="login.php" class="nav-link">Login</a>
+      <span class="separator d-none d-md-inline">|</span>
+      <a href="signup.php" class="nav-link">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="pt-5 mt-5 container-fluid">
+    <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active position-relative">
+          <img src="slide show1.png" class="d-block w-100 img-fluid custom-carousel-img" alt="Slide 1" />
+          <div class="carousel-caption text-end custom-caption">
+            <h1 class="display-4 custom-text hed2">
+              Welcome To <span class="hed1">S</span>xplorer
+            </h1>
+            <h3 class="h5 mb-4 custom-text hed" style="font-size: 25px;">
+              A <span class="hed1">Student</span> Performance Explorer
+            </h3>
+            <a href="signup.php" class="btn btn-success get-started-btn mt-4 px-5 py-3 fs-4">
+              Get Started
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item position-relative">
+          <img src="slide show 3.jpg" class="d-block w-100 img-fluid custom-carousel-img" alt="Slide 2" />
+          <div class="carousel-caption text-end custom-caption">
+            <h1 class="display-4 custom-text hed2">Personalized Growth</h1>
+            <h3 class="h5 mb-4 custom-text hed">Track your progress and improve daily</h3>
+            <a href="signup.php" class="btn btn-success get-started-btn mt-4 px-5 py-3 fs-4">Get Started</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item position-relative">
+          <img src="slide show7.jpg" class="d-block w-100 img-fluid custom-carousel-img" alt="Slide 3" />
+          <div class="carousel-caption text-end custom-caption">
+            <h1 class="display-4 custom-text hed2">Smart Teaching Insights</h1>
+            <h3 class="h5 mb-4 custom-text hed">Analyze class performance instantly</h3>
+            <a href="signup.php" class="btn btn-success get-started-btn mt-4 px-5 py-3 fs-4">Get Started</a>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item position-relative">
+          <img src="slide show 8.jpg" class="d-block w-100 img-fluid custom-carousel-img" alt="Slide 4" />
+          <div class="carousel-caption text-end custom-caption">
+            <h1 class="display-4 custom-text hed2">Stay Connected</h1>
+            <h3 class="h5 mb-4 custom-text hed">Get real-time updates on your child's success</h3>
+            <a href="signup.php" class="btn btn-success get-started-btn mt-4 px-5 py-3 fs-4">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section container mt-5">
+    <h2 style="font-family: Gugi">About Us</h2>
+    <p class="fs-4">Sxplorer is an advanced data-driven platform designed to help educators, administrators, and parents gain meaningful insights into student academic progress.</p>
+    <p class="fs-4">Our mission is to empower educational institutions with actionable analytics...</p>
+    <h4 class="fs-4" style="font-family: 'Grandstander'">Benefits:</h4>
+
+    <div class="row text-center my-4">
+      <div class="col-md-4 mb-3">
+        <h5>Students</h5>
+        <p>Track academic progress easily</p>
+        <p>Identify strengths and weaknesses</p>
+        <p>Personalized learning insights</p>
+        <p>Boost motivation through visual reports</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Teachers</h5>
+        <p>Monitor class performance</p>
+        <p>Early detection of struggling students</p>
+        <p>Data-driven lesson planning</p>
+        <p>Communicate better with parents</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Parents</h5>
+        <p>Stay updated on child's progress</p>
+        <p>Receive timely alerts and feedback</p>
+        <p>Support learning at home</p>
+        <p>Collaborate effectively with educators</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY SECTION -->
+  <section id="enquiry" class="section container my-5">
+    <h2 style="font-family: Gugi">Enquiry Form</h2>
+    <form>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name:</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="Enter Your Name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="Enter Your E-mail Address">
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message:</label>
+        <textarea id="message" name="message" class="form-control" rows="5" placeholder="Enter Your Queries"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section container mb-5">
+    <h2 style="font-family: Gugi">Contact Us</h2>
+    <h3>Email:</h3>
+    <p>bharathari1302@gmail.com</p>
+    <p>ratnaraj08@gmail.com</p>
+    <h3>Phone:</h3>
+    <p>+91 9443715859</p>
+    <p>+91 9356189152</p>
+    <h3>Address:</h3>
+    <p>One Sxplorer Park Way, Cupertino, California</p>
+    <h5 class="mt-4">@Sxplorer 2025. All Rights Reserved</h5>
+  </section>
+</body>
+</html>

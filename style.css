@@ -1,0 +1,404 @@
+/*smooth scroll */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 180px; /* Adjust based on your header + nav height */
+}
+
+/* Background with 1st uploaded image */
+body {
+    margin: 0;
+    background-image: url("front 2.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+    height: 150px;
+    background-color: rgba(30, 212, 151, 0.727);
+    padding: 2px 50px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+/* Logo Text Styling */
+.hed1 {
+    color: red;
+    font-size: 70px;
+    margin-left: 10px;
+    font-family: 'Copperplate', 'Papyrus', fantasy;
+    vertical-align: middle; /* <--- THIS FIXES ALIGNMENT */
+    display: inline-block;
+}
+.hed {
+    font-size: 50px;
+    margin-left: 5px;
+    font-family: 'Braah One', sans-serif;
+}
+.hed2 {
+    font-size: 40px;
+    margin-left: 20px;
+    font-family: 'Bagel Fat One', cursive;
+}
+
+/* Navigation */
+.side1 {
+    margin-top: 72.5px;
+    padding: 10px 30px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    position: fixed;
+    width: 100%;
+    top: 80px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+li, ul {
+    display: inline;
+    padding-left: 0%;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 10px;
+    font-family: 'Allerta Stencil'
+}
+
+.nav-link:hover {
+    color: black;
+}
+
+/* Sections */
+.section {
+    padding: 100px 20px;
+    margin-top: 250px;
+    text-align: top;
+    background-color: rgba(255, 255, 255, 0.921);
+    margin-left: 10%;
+    margin-right: 10%;
+    border-radius: 10px;
+}
+
+.about-section {
+    padding: 20px 20px;
+    background-color: rgba(200, 230, 255, 0.7);
+    margin-left: 2%;
+    margin-right: 2%;
+    padding: 20px 20px;
+    margin-bottom: 100px;
+}
+
+.contact-section {
+    background-color: rgba(11, 11, 11, 0.57);
+    margin-bottom: 1%;
+    margin-left: 2%;
+    margin-right: 2%;
+    color: antiquewhite;
+    text-align: center;
+}
+
+/* Special Text */
+.fis {
+    display: inline-block;
+    margin-top: 150px;
+}
+
+.txtf {
+    font-family: 'Braah One', sans-serif;
+}
+
+.breif {
+    display: inline;
+    font-size: 30px;
+    padding: 10px;
+    margin-bottom: 100px;
+    text-align: center;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: black;
+}
+
+.separator {
+    color: white;
+    margin: 0 10px;
+    font-size: 20px;
+}
+.enquiry-section {
+    background-color: rgba(240, 255, 255, 0.7);
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-bottom: 2%;
+    border-radius: 10px;
+    padding: 40px 20px;
+}
+
+.enquiry-section input,
+.enquiry-section textarea {
+    width: 90%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.enquiry-section button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #1ed497;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.enquiry-section button:hover {
+    background-color: #18a874;
+}
+
+.comparison-table {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    border: 2px solid #1ed497;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.comparison-header {
+    display: flex;
+    background-color: #1ed497;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.comparison-header > div {
+    flex: 1;
+    padding: 15px;
+    border-right: 1px solid white;
+}
+
+.comparison-header > div:last-child {
+    border-right: none;
+}
+
+.comparison-row {
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.9);
+    font-family: 'Caveat Brush';
+    font-size: 30px;
+}
+
+.comparison-row > div {
+    flex: 1;
+    padding: 15px;
+    border-top: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    text-align: center;
+}
+
+.comparison-row > div:last-child {
+    border-right: none;
+}
+
+
+/* Carousel Image size - Slightly Larger */
+.custom-carousel-img {
+    height: 750px; /* Increased size */
+    object-fit: cover;
+}
+
+/* Move text to center right */
+.custom-caption {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 5%;
+    left: auto;
+}
+
+/* Text style - Make it black */
+.custom-text {
+    color: black !important;
+    text-shadow: 1px 1px 5px white; /* Small white glow */
+}
+
+/* Get Started Button */
+.get-started-btn {
+    padding: 20px 50px;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: 0.4s ease;
+    background-color: #1ed497 !important; /* <-- force your color */
+    color: white !important; /* <-- make text color white */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border: none; /* remove unwanted border if any */
+}
+
+/* Hover effect */
+.get-started-btn:hover {
+    background-color: #0b0b0b !important; /* slightly darker on hover */
+    box-shadow: 0 0 20px #1ed497, 0 0 30px #1ed497;
+    transform: scale(1.05);
+}
+
+/* Make carousel image darken slightly on hover */
+.carousel-item:hover img {
+    filter: brightness(50%);
+    transition: 0.5s;
+}
+
+/* Keep text and button always bright */
+.carousel-caption h1,
+.carousel-caption h3,
+.carousel-caption .get-started-btn {
+    z-index: 5;
+    position: relative;
+}
+
+/* Smooth transition */
+.carousel-item img {
+    transition: 0.5s;
+}
+
+/* Change carousel control arrows (prev/next) background */
+.custom-control .carousel-control-prev-icon,
+.custom-control .carousel-control-next-icon {
+    filter: invert(100%);
+}
+
+.about-fix {
+    margin-top: 200px; /* Only About Us moves down */
+}
+
+.login-btn {
+    background-color: #1ed497;
+    color: white;
+    border: none;
+    padding: 10px 40px;
+    font-size: 20px;
+    border-radius: 8px;
+    transition: 0.4s ease;
+    box-shadow: 0 0 10px rgba(30, 212, 151, 0.5);
+}
+
+/* Glow and color change on hover */
+.login-btn:hover {
+    background-color: #18a874; /* darker green */
+    box-shadow: 0 0 20px rgba(24, 168, 116, 0.8), 0 0 30px rgba(24, 168, 116, 0.6);
+    transform: scale(1.05);
+}
+
+.login-header {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    align-items: center;     /* center vertically */
+}
+
+.signup-btn {
+    background-color: #1ed497; /* Your custom color */
+    color: white;
+    padding: 12px 50px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.4s ease;
+    box-shadow: 0 0 10px rgba(30, 212, 151, 0.5);
+    border: none;
+}
+
+/* Glow and color change on hover */
+.signup-btn:hover {
+    background-color: #18a874; /* Slightly darker green on hover */
+    box-shadow: 0 0 20px rgba(24, 168, 116, 0.8), 0 0 30px rgba(24, 168, 116, 0.6);
+    transform: scale(1.05);
+}
+
+.signup-header {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    align-items: center;     /* center vertically */
+}
+
+.custom-error-alert {
+  background-color: #ff4d4d;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 77, 77, 0.7);
+  max-width: 400px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.custom-success-alert {
+  background-color: #1ed497;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(24, 168, 116, 0.8);
+  max-width: 400px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === NEW STYLES FOR ROLE BUTTONS === */
+.login-role-btn {
+    font-weight: 600;
+    padding: 10px 30px;
+    border: none; /* Removes default Bootstrap border for a cleaner look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for depth */
+    transition: all 0.3s ease;
+}
+
+/* Hover effect: black background with white text */
+.login-role-btn:hover {
+    filter: brightness(110%);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Enhances shadow on hover */
+}
+

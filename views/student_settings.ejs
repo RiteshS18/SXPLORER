@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Settings - Sxplorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Braah+One&family=Allerta+Stencil&family=Caveat+Brush&family=Gugi&family=Grandstander&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #1e272e;
+            --primary: #00b894;
+            --text: #ecf0f1;
+            --blue: #3498db;
+            --red: #e74c3c;
+            --green: #2ecc71;
+            --text-dark: #34495e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('/front 2.jpg');
+            display: flex;
+            font-family: "Braah One", sans-serif;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #1ed497;
+            height: 100vh;
+            position: fixed;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-family: "Bagel Fat One", cursive;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: var(--text);
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            font-family: "Gugi", sans-serif;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #34495e;
+            border-left: 4px solid var(--bg-dark);
+        }
+
+        .main-content {
+            margin: 20px 20px 20px 270px;
+            padding: 40px;
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow-y: auto;
+            height: calc(100vh - 40px);
+        }
+
+        .main-content h1 {
+            font-family: "Allerta Stencil", sans-serif;
+            font-size: 28px;
+            color: #2c3e50;
+        }
+
+        .main-content p.subtitle {
+            font-family: "Poppins", sans-serif;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: "Gugi", sans-serif;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: sans-serif;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .form-group input:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .form-actions {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .form-btn {
+            background-color: var(--green);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: "Braah One", sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon.success {
+            color: var(--green);
+        }
+
+        .modal-icon.error {
+            color: var(--red);
+        }
+
+        .modal-title {
+            font-family: 'Gugi', sans-serif;
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .modal-button {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 6px;
+            border: none;
+            font-family: 'Gugi', sans-serif;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .modal-button:hover {
+            opacity: 0.9;
+        }
+
+        .modal-button.success {
+            background-color: var(--green);
+        }
+
+        .modal-button.error {
+            background-color: var(--red);
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="/front image .png">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="text-align: center;">
+            <span style="font-family: 'Copperplate', 'Papyrus', fantasy; color: red;">S</span><span style="font-family: 'Bagel Fat One', cursive; color: #34495e;">xplorer</span>
+        </h2>
+        <a href="/student_dashboard"><i class="fas fa-user-circle"></i>My Dashboard</a>
+        <a href="/add_achievement"><i class="fas fa-trophy"></i>My Achievements</a>
+        <a href="/leave_management_student"><i class="fas fa-history"></i>My Leave Requests</a>
+        <a href="/monthly_attendance_report"><i class="fas fa-calendar-alt"></i>Monthly Report</a>
+        <a href="/apply_leave"><i class="fas fa-calendar-plus"></i>Apply for Leave</a>
+        <a href="/student_settings" class="active"><i class="fas fa-cog"></i>Settings</a>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>My Settings</h1>
+        <p class="subtitle">You can update your name, phone number, and password here.</p>
+
+        <form action="/student_settings" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student ID (Cannot be changed)</label>
+                    <input type="text" value="<%= student.StudentID %>" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Parent ID (Cannot be changed)</label>
+                    <input type="text" value="<%= student.ParentID %>" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="<%= student.name %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="StudentPhno">Your Phone Number</label>
+                    <input type="tel" id="StudentPhno" name="StudentPhno" value="<%= student.StudentPhno %>">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="Password">New Password</label>
+                    <input type="password" id="Password" name="Password" placeholder="Leave blank to keep current password">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="form-btn"><i class="fas fa-save"></i> Update Profile</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-box">
+            <div id="modalIcon" class="modal-icon"></div>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalMessage" class="modal-message"></p>
+            <button id="modalButton" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalOverlay = document.getElementById('alertModal');
+            const modalButton = document.getElementById('modalButton');
+
+            function showAlert(type, title, message) {
+                const modalIcon = document.getElementById('modalIcon');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalMessage = document.getElementById('modalMessage');
+
+                modalIcon.className = 'modal-icon';
+                modalButton.className = 'modal-button';
+
+                if (type === 'success') {
+                    modalIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                    modalIcon.classList.add('success');
+                    modalButton.classList.add('success');
+                } else {
+                    modalIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                    modalIcon.classList.add('error');
+                    modalButton.classList.add('error');
+                }
+
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+
+                modalOverlay.classList.add('show');
+            }
+
+            if (modalButton) {
+                modalButton.addEventListener('click', () => {
+                    modalOverlay.classList.remove('show');
+                });
+            }
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', (event) => {
+                    if (event.target === modalOverlay) {
+                        modalOverlay.classList.remove('show');
+                    }
+                });
+            }
+
+            <% if (flashMessage) { %>
+                showAlert("<%= flashMessage.type %>", "<%= flashMessage.type === 'success' ? 'Success!' : 'Update Failed' %>", "<%= flashMessage.text %>");
+            <% } %>
+        });
+    </script>
+
+</body>
+
+</html>
